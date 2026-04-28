@@ -1,0 +1,25 @@
+# render.yaml — Configuração do Render.com
+# Documentação: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: al-transportes
+    runtime: node
+    buildCommand: ""
+    startCommand: node app.js
+    plan: free
+
+    # Variáveis de ambiente
+    envVars:
+      - key: AL_SENHA_EDITOR
+        value: 12345678        # ← TROQUE antes de subir
+      - key: AL_SENHA_VISUALIZADOR
+        value: 12345           # ← TROQUE antes de subir
+      - key: NODE_ENV
+        value: production
+
+    # Disco persistente — guarda o banco.json entre reinicializações
+    disk:
+      name: dados-altransportes
+      mountPath: /var/dados
+      sizeGB: 1
